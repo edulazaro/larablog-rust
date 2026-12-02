@@ -202,7 +202,7 @@ fn listing(
 
 async fn index(target: Target, _request: Request) -> laravel::Result<View> {
     let blog = target.blog()?;
-    let locale = laralocale::get_locale();
+    let locale = laralocale::locale();
     let settings = blog.settings();
 
     Ok(listing(
@@ -221,7 +221,7 @@ async fn index(target: Target, _request: Request) -> laravel::Result<View> {
 /// than a 404: one post, one URL per language, and every other spelling of it leading there.
 async fn show(target: Target, slug: String) -> laravel::Result<Response> {
     let blog = target.blog()?;
-    let locale = laralocale::get_locale();
+    let locale = laralocale::locale();
     laravel::abort_unless(valid_segment(&slug), 404)?;
 
     let Some(post) = blog.find(&slug, Some(&locale)) else {
@@ -265,7 +265,7 @@ async fn show(target: Target, slug: String) -> laravel::Result<Response> {
 
 async fn category(target: Target, slug: String, _request: Request) -> laravel::Result<View> {
     let blog = target.blog()?;
-    let locale = laralocale::get_locale();
+    let locale = laralocale::locale();
     laravel::abort_unless(valid_segment(&slug), 404)?;
 
     let found = blog
@@ -291,7 +291,7 @@ async fn category(target: Target, slug: String, _request: Request) -> laravel::R
 
 async fn tag(target: Target, slug: String, request: Request) -> laravel::Result<View> {
     let blog = target.blog()?;
-    let locale = laralocale::get_locale();
+    let locale = laralocale::locale();
     laravel::abort_unless(valid_segment(&slug), 404)?;
 
     let posts = blog.with_tag(&slug, Some(&locale));
@@ -322,7 +322,7 @@ async fn feed(target: Target) -> laravel::Result<Response> {
     let blog = target.blog()?;
     laravel::abort_unless(blog.settings().feed.enabled, 404)?;
 
-    let xml = Feed::for_blog(&blog, &laralocale::get_locale());
+    let xml = Feed::for_blog(&blog, &laralocale::locale());
 
     Ok(Response::new(xml).with_header("content-type", "application/rss+xml; charset=UTF-8"))
 }

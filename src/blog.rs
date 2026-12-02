@@ -775,11 +775,11 @@ fn app_locale() -> String {
 }
 
 fn fallback_locale() -> String {
-    laralocale::get_fallback_locale()
+    laralocale::fallback_locale()
 }
 
 fn locale_or_current(locale: Option<&str>) -> String {
-    locale.map_or_else(laralocale::get_locale, str::to_owned)
+    locale.map_or_else(laralocale::locale, str::to_owned)
 }
 
 /// The address of the page being served, without its query string; outside a request, the
