@@ -1,0 +1,63 @@
+php:
+  name: PHP
+  slug: php
+laravel:
+  name: Laravel
+  slug: laravel
+livewire:
+  name: Livewire
+  slug: livewire
+vue:
+  name: Vue
+  slug: vue
+react:
+  name: React
+  slug: react
+nextjs:
+  name: Next.js
+  slug: nextjs
+svelte:
+  name: Svelte
+  slug: svelte
+aplicaciones:
+  name: Aplicaciones
+  slug: aplicaciones
+javascript:
+  name: JavaScript
+  slug: javascript
+myvesta:
+  name: myVesta
+  slug: myvesta
+docker:
+  name: Docker
+  slug: docker
+terraform:
+  name: Terraform
+  slug: terraform
+bicep:
+  name: Bicep
+  slug: bicep
+kubernetes:
+  name: Kubernetes
+  slug: kubernetes
+ansible:
+  name: Ansible
+  slug: ansible
+cloudformation:
+  name: CloudFormation
+  slug: cloudformation
+redis:
+  name: Redis
+  slug: redis
+memcached:
+  name: Memcached
+  slug: memcached
+rust:
+  name: Rust
+  slug: rust
+laravel-rust:
+  name: Laravel Rust
+  slug: laravel-rust
+seo:
+  name: SEO
+  slug: seo

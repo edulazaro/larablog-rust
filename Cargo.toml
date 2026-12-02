@@ -1,0 +1,34 @@
+[package]
+name = "larablog"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "Markdown blogs for Laravel Rust in several languages, where every language has its own URL."
+repository = "https://github.com/edulazaro/larablog-rust"
+readme = "README.md"
+keywords = ["laravel", "blog", "markdown", "multilingual", "hreflang"]
+categories = ["web-programming"]
+include = ["src/**", "resources/**", "Cargo.toml", "README.md", "LICENSE.md"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false }
+laralocale = { path = "../laralocale-rust", version = "0.1", default-features = false }
+comrak = { version = "1", default-features = false }
+regex = "1"
+saphyr = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt"] }
+tracing = "0.1"
+laracards = { path = "../laracards-rust", version = "0.1", optional = true }
+async-trait = { version = "0.1", optional = true }
+
+[features]
+default = ["cards"]
+# Social cards for every post, drawn by Laracards. Turn it off to keep resvg out of the build.
+cards = ["dep:laracards", "dep:async-trait"]
+
+[dev-dependencies]
+laravel-rust = { version = "0.1", default-features = false, features = ["minijinja"] }
+tokio = { version = "1", features = ["macros", "rt"] }

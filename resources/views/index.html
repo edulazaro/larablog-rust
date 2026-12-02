@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{ head() }}
+</head>
+<body>
+    <main>
+        <h1>{% if category %}{{ category.name }}{% elif tag %}{{ tag }}{% else %}Blog{% endif %}</h1>
+
+        {% if categories %}
+        <nav>
+            {% for item in categories %}<a href="{{ item.url }}">{{ item.name }}</a> {% endfor %}
+        </nav>
+        {% endif %}
+
+        {% for post in posts.items %}
+        <article>
+            <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+            <p>{{ post.date_formatted }} · {{ post.reading_time }} min</p>
+            {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+        </article>
+        {% endfor %}
+
+        <nav>
+            {% if posts.prev_page_url %}<a href="{{ posts.prev_page_url }}" rel="prev">&larr;</a>{% endif %}
+            {% if posts.next_page_url %}<a href="{{ posts.next_page_url }}" rel="next">&rarr;</a>{% endif %}
+        </nav>
+    </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+SHOW {{ post.title }}
+{{ post.html|safe }}
+{% for code, url in alternates %}ALT {{ code }} {{ url }}
+{% endfor %}{% for other in related %}RELATED {{ other.slug }}
+{% endfor %}

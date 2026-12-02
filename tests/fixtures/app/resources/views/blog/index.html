@@ -1,0 +1,4 @@
+INDEX {{ locale }} {{ category.name if category }} {{ tag }}
+{% for post in posts.items %}POST {{ post.slug }} {{ post.url }}
+{% endfor %}{% for code, url in alternates %}ALT {{ code }} {{ url }}
+{% endfor %}
