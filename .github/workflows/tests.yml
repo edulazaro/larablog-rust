@@ -8,8 +8,8 @@ on:
 env:
   CARGO_TERM_COLOR: always
 
-# laralocale and laracards are path dependencies until they are published, so they are checked out
-# beside this crate.
+# laralocale and laracards are path dependencies, so CI checks them out beside this crate and tests
+# against their main branch.
 defaults:
   run:
     working-directory: larablog-rust
