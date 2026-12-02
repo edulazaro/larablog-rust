@@ -4,6 +4,12 @@ on:
   release:
     types: [published]
 
+# laralocale and laracards must be on crates.io before this runs: publishing keeps only the version of
+# a path dependency. They are checked out beside this crate so Cargo can read their manifests.
+defaults:
+  run:
+    working-directory: larablog-rust
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -12,6 +18,16 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: larablog-rust
+      - uses: actions/checkout@v4
+        with:
+          repository: edulazaro/laralocale-rust
+          path: laralocale-rust
+      - uses: actions/checkout@v4
+        with:
+          repository: edulazaro/laracards-rust
+          path: laracards-rust
       - uses: dtolnay/rust-toolchain@stable
       - name: Take the version from the release tag
         run: |

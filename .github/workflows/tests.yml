@@ -8,12 +8,30 @@ on:
 env:
   CARGO_TERM_COLOR: always
 
+# laralocale and laracards are path dependencies until they are published, so they are checked out
+# beside this crate.
+defaults:
+  run:
+    working-directory: larablog-rust
+
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: larablog-rust
+
+      - uses: actions/checkout@v4
+        with:
+          repository: edulazaro/laralocale-rust
+          path: laralocale-rust
+
+      - uses: actions/checkout@v4
+        with:
+          repository: edulazaro/laracards-rust
+          path: laracards-rust
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -25,12 +43,17 @@ jobs:
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: larablog-rust
 
       - name: Format
         run: cargo fmt --check
 
       - name: Clippy
         run: cargo clippy --all-targets -- -D warnings
+
+      - name: Clippy without cards
+        run: cargo clippy --all-targets --no-default-features -- -D warnings
 
       - name: Test
         run: cargo test
